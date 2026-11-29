@@ -7,7 +7,6 @@ import '../../../../core/cache/cache_keys.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/network/dio_helper.dart';
 import '../../../../core/network/end_points.dart';
-import '../../../../core/utils/logger.dart';
 import 'sign_up_request.dart';
 
 /*
@@ -41,7 +40,10 @@ class SignupResponse extends Equatable implements BaseRepository {
     final signUpRequest = request as SignUpRequest;
     try {
       final formData = await signUpRequest.toFormData();
-      logger.i('<<<<<<<<<< SignUp >>>>>>>>>> ${formData.fields}');
+      // logger.i('<<<<<<<<<< SignUp >>>>>>>>>> ${formData.fields}');
+      // logger.i(
+      //   'Products API response:\n${AppLogPrinter.formatJson(formData.fields)}',
+      // );
       final response = await DioHelper.postData(
         url: '${EndPoints.baseUrl}${EndPoints.epSignup}',
         body: null,
@@ -49,7 +51,7 @@ class SignupResponse extends Equatable implements BaseRepository {
         formDataOverride: formData,
       );
 
-      logger.i('<<<<<<<<<< SignUp >>>>>>>>>> ${response.data}');
+      // logger.i('<<<<<<<<<< SignUp >>>>>>>>>> ${response.data}');
 
       if (response.statusCode == 200 || response.statusCode == 201) {
         final signupResponse = SignupResponse.fromJson(
@@ -65,7 +67,7 @@ class SignupResponse extends Equatable implements BaseRepository {
 
         return Right(signupResponse);
       } else {
-        logger.i('<<<<<<<<<< error >>>>>>>>>> ${response.data}');
+        // logger.i('<<<<<<<<<< error >>>>>>>>>> ${response.data}');
 
         if (response.statusCode == 409) {
           return const Left(ServerFailure('phone_already_registered'));
@@ -74,8 +76,8 @@ class SignupResponse extends Equatable implements BaseRepository {
         return Left(ServerFailure('Error: ${response.data}'));
       }
     } on DioException catch (e) {
-      logger.e("Status Code: ${e.response?.statusCode}");
-      logger.e("Response: ${e.response?.data}");
+      // logger.e("Status Code: ${e.response?.statusCode}");
+      // logger.e("Response: ${e.response?.data}");
 
       // 409 Conflict on signup = the phone number already has an account.
       // Report it with a stable key the UI can localize; it is a failure,

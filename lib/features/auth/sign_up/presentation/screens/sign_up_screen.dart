@@ -7,6 +7,7 @@ import '../../../../../core/widgets/app_text_field.dart';
 import '../../../../../core/widgets/gradient_button.dart';
 import '../../../../../core/widgets/password_field.dart';
 import '../../../../../core/widgets/top_bar_pills.dart';
+import 'widgets/terms_agreement_field.dart';
 
 /*
 |--------------------------------------------------------------------------
@@ -134,6 +135,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ? context.tr("passwords_dont_match")
                       : null,
                 ),
+                const SizedBox(height: 16),
+                TermsAgreementField(),
                 const SizedBox(height: 28),
                 GradientButton(
                   label: context.tr("continue"),

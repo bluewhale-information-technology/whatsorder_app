@@ -115,6 +115,8 @@ const Map<String, Map<String, String>> kTranslations = {
     'commercial_register': 'COMMERCIAL REGISTER',
     'tap_to_upload': 'Tap to upload',
     'agree_license': 'I agree to the terms & license',
+    'i_agree_to': 'I agree to the',
+    'terms_required': 'You must agree to the Terms & Conditions',
     'account_type': 'Account Type',
     'store_front_photo': 'STORE FRONT Photo',
 
@@ -578,6 +580,8 @@ const Map<String, Map<String, String>> kTranslations = {
     'commercial_register': 'السجل التجاري',
     'tap_to_upload': 'اضغط للرفع',
     'agree_license': 'أوافق على الشروط والترخيص',
+    'i_agree_to': 'أوافق على',
+    'terms_required': 'يجب الموافقة على الشروط والأحكام',
     'account_type': 'نوع الحساب',
     'store_front_photo': "صورة واجهة المحل",
     'commercial_register_photo': "صورة السجل التجاري",
