@@ -136,77 +136,75 @@ class _WalletScreenState extends State<WalletScreen> {
                 }
 
                 if (state is WalletLoadedState) {
-                  return ListView(
-                    controller: _controller,
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(
-                      bottom: 30,
-                      left: 16,
-                      right: 16,
-                    ),
-                    children: [
-                      _BalanceCard(
-                        wallet: state.response,
-                        onTopUp: () => _showTopUpDialog(context),
-                      ),
-                      const SizedBox(height: 24),
-                      Text(
-                        context.tr("recent_activity"),
-                        style: AppTextStyles.sectionLabel13,
-                      ),
-                      const SizedBox(height: 12),
-                      BlocBuilder<TransactionBloc, TransactionState>(
-                        builder: (context, state) {
-                          if (state is TransactionLoadingState) {
-                            return const Padding(
-                              padding: EdgeInsets.all(24),
-                              child: Center(child: CircularProgressIndicator()),
-                            );
-                          }
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _BalanceCard(
+                          wallet: state.response,
+                          onTopUp: () => _showTopUpDialog(context),
+                        ),
+                        const SizedBox(height: 24),
+                        Text(
+                          context.tr("recent_activity"),
+                          style: AppTextStyles.sectionLabel13,
+                        ),
+                        const SizedBox(height: 12),
+                        Expanded(
+                          child: BlocBuilder<TransactionBloc, TransactionState>(
+                            builder: (context, state) {
+                              if (state is TransactionLoadingState) {
+                                return _scrollableMessage(
+                                  const CircularProgressIndicator(),
+                                );
+                              }
 
-                          if (state is TransactionErrorState) {
-                            return Center(
-                              child: Text(context.tr(state.message)),
-                            );
-                          }
+                              if (state is TransactionErrorState) {
+                                return _scrollableMessage(
+                                  Text(context.tr(state.message)),
+                                );
+                              }
 
-                          if (state is TransactionLoadedState) {
-                            if (state.response.content.isEmpty) {
-                              return Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(24),
-                                  child: Text(context.tr("no_transactions")),
-                                ),
-                              );
-                            }
-                            return ListView.builder(
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              padding: const EdgeInsets.only(bottom: 110),
-                              itemCount:
-                                  state.response.content.length +
-                                  (state.hasReachedEnd ? 0 : 1),
-                              itemBuilder: (context, index) {
-                                if (index == state.response.content.length) {
-                                  return const Padding(
-                                    padding: EdgeInsets.all(16),
-                                    child: Center(
-                                      child: CircularProgressIndicator(),
-                                    ),
+                              if (state is TransactionLoadedState) {
+                                if (state.response.content.isEmpty) {
+                                  return _scrollableMessage(
+                                    Text(context.tr("no_transactions")),
                                   );
                                 }
+                                return ListView.builder(
+                                  controller: _controller,
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  padding: const EdgeInsets.only(bottom: 110),
+                                  itemCount:
+                                      state.response.content.length +
+                                      (state.hasReachedEnd ? 0 : 1),
+                                  itemBuilder: (context, index) {
+                                    if (index ==
+                                        state.response.content.length) {
+                                      return const Padding(
+                                        padding: EdgeInsets.all(16),
+                                        child: Center(
+                                          child: CircularProgressIndicator(),
+                                        ),
+                                      );
+                                    }
 
-                                return _ActivityTile(
-                                  transaction: state.response.content[index],
+                                    return _ActivityTile(
+                                      transaction:
+                                          state.response.content[index],
+                                    );
+                                  },
                                 );
-                              },
-                            );
-                          }
+                              }
 
-                          return const SizedBox();
-                        },
-                      ),
-                    ],
+                              return const SizedBox();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
                   );
                 }
 
@@ -216,6 +214,19 @@ class _WalletScreenState extends State<WalletScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  /// Keeps pull-to-refresh working when there are no transaction rows to drag.
+  Widget _scrollableMessage(Widget child) {
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: Center(child: child),
+        ),
+      ],
     );
   }
 

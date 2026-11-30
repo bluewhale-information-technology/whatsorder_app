@@ -172,6 +172,10 @@ const Map<String, Map<String, String>> kTranslations = {
     'account_verified': 'Your account is verified',
     'account_inactive_banner':
         "Account is inactive. You won't receive orders. Contact support at 01031000032",
+    'notifications_disabled_title': 'Notifications are disabled',
+    'notifications_disabled_message':
+        "Turn them on so you don't miss new orders and updates.",
+    'enable_notifications': 'Enable Notifications',
     //Order Details
     'order_details': 'Order Details',
     'loading_location': 'Loading location…',
@@ -637,6 +641,10 @@ const Map<String, Map<String, String>> kTranslations = {
     'account_verified': 'تم توثيق حسابك',
     'account_inactive_banner':
         'الحساب غير مفعل. لن تصلك طلبات جديدة. تواصل مع الدعم على 01031000032',
+    'notifications_disabled_title': 'الإشعارات متوقفة',
+    'notifications_disabled_message':
+        'فعّل الإشعارات حتى لا تفوتك الطلبات والتحديثات الجديدة.',
+    'enable_notifications': 'تفعيل الإشعارات',
     //Order Details
     'order_details': 'تفاصيل الطلب',
     'loading_location': 'جاري تحميل الموقع…',

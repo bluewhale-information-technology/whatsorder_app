@@ -6,6 +6,8 @@ import 'package:whats_order/core/constants/app_assets.dart';
 import 'package:whats_order/core/localization/app_localizations.dart';
 import 'package:whats_order/core/routing/named_routes.dart';
 import 'package:whats_order/features/orders/notification/presentation/bloc/notification_counter.dart';
+import 'package:whats_order/features/orders/notification/presentation/bloc/notification_permission_cubit.dart';
+import 'package:whats_order/features/orders/notification/presentation/widgets/notification_permission_banner.dart';
 import 'package:whats_order/features/orders/presentation/bloc/orders_bloc.dart';
 import 'package:whats_order/features/orders/presentation/bloc/orders_event.dart';
 import 'package:whats_order/features/orders/presentation/bloc/vendor_bloc.dart';
@@ -39,6 +41,9 @@ class MainShell extends StatefulWidget {
 
 class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   int _index = 0;
+
+  final NotificationPermissionCubit _notificationPermission =
+      sl<NotificationPermissionCubit>();
 
   final List<Widget?> _tabs = [
     MultiBlocProvider(
@@ -95,6 +100,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
 
     NotificationCounter.loadFromCache();
+    _notificationPermission.refresh();
 
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       // logger.i("========== FOREGROUND MESSAGE ==========");
@@ -129,7 +135,15 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) async {
     // logger.i("STATE = $state");
 
+    // Only leaving the app counts: pulling down the notification shade stops
+    // at `inactive`, so a closed banner stays closed.
+    if (state == AppLifecycleState.paused) {
+      _notificationPermission.clearDismissal();
+    }
+
     if (state == AppLifecycleState.resumed) {
+      // The user may be coming back from the notification settings.
+      _notificationPermission.refresh();
       // logger.i("LOAD CACHE");
       await NotificationCounter.loadFromCache();
     }
@@ -138,6 +152,7 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _notificationPermission.close();
     super.dispose();
   }
 
@@ -186,19 +201,33 @@ class _MainShellState extends State<MainShell> with WidgetsBindingObserver {
           children: [
             IndexedStack(index: _index, children: _pages),
             Positioned(
-              left: 40,
-              right: 40,
+              left: 0,
+              right: 0,
               bottom: 16,
-              child: _FloatingNavBar(
-                selectedIndex: _index,
-                items: items,
-                // onTap: (i) => setState(() => _index = i),
-                onTap: (i) {
-                  setState(() {
-                    _loadPage(i);
-                    _index = i;
-                  });
-                },
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Floats over the tab, just above the navigation bar.
+                  BlocProvider.value(
+                    value: _notificationPermission,
+                    child: const NotificationPermissionBanner(),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 40),
+                    child: _FloatingNavBar(
+                      selectedIndex: _index,
+                      items: items,
+                      // onTap: (i) => setState(() => _index = i),
+                      onTap: (i) {
+                        setState(() {
+                          _loadPage(i);
+                          _index = i;
+                        });
+                      },
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

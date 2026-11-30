@@ -5,6 +5,7 @@ import 'package:whats_order/core/localization/locale_cubit.dart';
 import 'package:whats_order/features/auth/otp/presentation/bloc/otp_bloc.dart';
 import 'package:whats_order/features/auth/sign_up/presentation/cubit/onboarding_cubit.dart';
 import 'package:whats_order/features/orders/notification/presentation/bloc/notification_bloc.dart';
+import 'package:whats_order/features/orders/notification/presentation/bloc/notification_permission_cubit.dart';
 import 'package:whats_order/features/orders/presentation/bloc/vendor_bloc.dart';
 import 'package:whats_order/core/cache/session_cleaner.dart';
 import 'package:whats_order/features/settings/presentation/bloc/add_product_bloc.dart';
@@ -49,6 +50,7 @@ Future<void> init() async {
   sl.registerFactory(() => WalletBloc(sl()));
   sl.registerFactory(() => TransactionBloc(sl()));
   sl.registerFactory(() => NotificationBloc(sl()));
+  sl.registerFactory(() => NotificationPermissionCubit());
   sl.registerFactory(() => BranchesBloc(sl()));
   sl.registerFactory(() => AddProductBloc(sl()));
   sl.registerFactory(() => ProductsBloc(sl()));
