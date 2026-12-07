@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:whats_order/core/localization/app_localizations.dart';
 import 'package:whats_order/core/localization/locale_cubit.dart';
-import 'package:whats_order/core/utils/logger.dart';
 import 'package:whats_order/features/orders/notification/presentation/bloc/notification_counter.dart';
 import 'core/cache/cache_helper.dart';
 import 'core/network/dio_helper.dart';
@@ -124,11 +123,11 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
   await CacheHelper.init();
 
-  logger.i("========== BACKGROUND MESSAGE ==========");
-  logger.i("Message ID: ${message.messageId}");
-  logger.i("Title: ${message.notification?.title}");
-  logger.i("Body: ${message.notification?.body}");
-  logger.i("Data: ${message.data}");
+  // logger.i("========== BACKGROUND MESSAGE ==========");
+  // logger.i("Message ID: ${message.messageId}");
+  // logger.i("Title: ${message.notification?.title}");
+  // logger.i("Body: ${message.notification?.body}");
+  // logger.i("Data: ${message.data}");
 
   final title = message.data['title'] ?? message.notification?.title ?? '';
   if (title.contains('العميل اختارك')) {
@@ -136,8 +135,8 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   } else {
     await NotificationCounter.incrementNotificationFromBackground();
 
-    logger.w(
-      CacheHelper.getDataFromSharedPreference(key: 'notification_count'),
-    );
+    // logger.w(
+    //   CacheHelper.getDataFromSharedPreference(key: 'notification_count'),
+    // );
   }
 }
