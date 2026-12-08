@@ -43,14 +43,17 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.only(top: 18.0),
-        child: Stack(
-          children: [
-            WebViewWidget(controller: _controller),
-            if (_loading) const Center(child: CircularProgressIndicator()),
-          ],
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        body: Padding(
+          padding: const EdgeInsets.only(top: 18.0),
+          child: Stack(
+            children: [
+              WebViewWidget(controller: _controller),
+              if (_loading) const Center(child: CircularProgressIndicator()),
+            ],
+          ),
         ),
       ),
     );

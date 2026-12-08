@@ -279,7 +279,7 @@ class _SettingsView extends StatelessWidget {
             const SizedBox(height: 20),
 
             Text(
-              "v1.2.8+22",
+              "v1.2.9+23",
               style: AppTextStyles.cellMuted13.copyWith(
                 color: AppColors.textGrey,
               ),
