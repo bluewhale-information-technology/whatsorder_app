@@ -43,14 +43,10 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && !_handled) Navigator.of(context).pop(null); // إلغاء يدوي
-      },
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Payment')),
-        body: Stack(
+    return Scaffold(
+      body: Padding(
+        padding: const EdgeInsets.only(top: 18.0),
+        child: Stack(
           children: [
             WebViewWidget(controller: _controller),
             if (_loading) const Center(child: CircularProgressIndicator()),
