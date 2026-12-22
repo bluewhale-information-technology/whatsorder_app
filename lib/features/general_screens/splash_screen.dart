@@ -87,7 +87,7 @@ class _SplashScreenState extends State<SplashScreen> {
                               ],
                             ),
                             child: Image.asset(
-                              'assets/images/new_whats_icon.png',
+                              'assets/icons/newicon.png',
                               fit: BoxFit.contain,
                             ),
                           ),

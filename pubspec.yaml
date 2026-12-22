@@ -2,7 +2,7 @@ name: whats_order
 
 description: "Flutter app scaffolded with Bloc + factory-based repository architecture."
 publish_to: 'none'
-version: 1.2.9+24
+version: 1.2.10+25
 
 environment:
   sdk: '>=3.8.0 <4.0.0'
@@ -81,9 +81,9 @@ dev_dependencies:
 flutter_launcher_icons:
     android: true
     ios: true
-    image_path: "assets/images/new_whats_icon.png"
+    image_path: "assets/icons/newicon.png"
     adaptive_icon_background: "#FFFFFF"
-    adaptive_icon_foreground: "assets/images/new_whats_icon.png"
+    adaptive_icon_foreground: "assets/icons/newicon.png"
 
 flutter:
   uses-material-design: true
