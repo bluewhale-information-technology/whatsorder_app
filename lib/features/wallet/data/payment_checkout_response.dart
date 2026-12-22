@@ -25,7 +25,7 @@ class PaymentCheckoutResponse extends Equatable implements BaseRepository {
   String? get sessionId {
     final url = paymentUrl;
     if (url == null) return null;
-    const marker = '/session/';
+    const marker = '/sessions/';
     final idx = url.indexOf(marker);
     if (idx == -1) return null;
     final rest = url.substring(idx + marker.length);
