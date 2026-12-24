@@ -279,7 +279,7 @@ class _SettingsView extends StatelessWidget {
             const SizedBox(height: 20),
 
             Text(
-              "v1.2.10+25",
+              "v1.2.10+26",
               style: AppTextStyles.cellMuted13.copyWith(
                 color: AppColors.textGrey,
               ),
@@ -307,7 +307,7 @@ class _SettingsView extends StatelessWidget {
   }
 
   Future<void> openWhatsApp() async {
-    const phone = "19296190855";
+    const phone = "01031000032";
     const message = "مرحبًا، أحتاج مساعدة من خدمة عملاء WhatsOrder.";
 
     final whatsappUri = Uri.parse(
